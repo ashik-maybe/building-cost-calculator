@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bn" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏗️ BuildCalc Bangla</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1><i class="fas fa-hard-hat"></i> BuildCalc Bangla</h1>
+      <p>বিল্ডিং এর রড, ইট, ঢালাই ও খোয়ার হিসাব</p>
+      <button id="darkModeToggle" class="btn-dark-mode">
+        <i class="fas fa-moon"></i> ডার্ক মোড
+      </button>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Unit Converter -->
+      <section class="card unit-converter">
+        <h2><i class="fas fa-exchange-alt"></i> ইউনিট রূপান্তর</h2>
+        <div class="input-group">
+          <label><i class="fas fa-ruler"></i> মান</label>
+          <input type="number" id="unitValue" placeholder="100">
+        </div>
+        <div class="input-group">
+          <label>থেকে</label>
+          <select id="fromUnit">
+            <option value="sqm">বর্গমিটার (sqm)</option>
+            <option value="sqft">বর্গফুট (sqft)</option>
+            <option value="cft">ঘনফুট (cft)</option>
+            <option value="cum">ঘনমিটার (cum)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>এ</label>
+          <select id="toUnit">
+            <option value="sqft">বর্গফুট (sqft)</option>
+            <option value="sqm">বর্গমিটার (sqm)</option>
+            <option value="cum">ঘনমিটার (cum)</option>
+            <option value="cft">ঘনফুট (cft)</option>
+          </select>
+        </div>
+        <button onclick="convertUnit()" class="btn-calculate">
+          <i class="fas fa-calculator"></i> রূপান্তর করুন
+        </button>
+        <p id="unitResult" class="result"></p>
+      </section>
+
+      <!-- Rod Calculator -->
+      <section class="card">
+        <h2><i class="fas fa-bars"></i> রডের ওজন হিসাব</h2>
+        <div class="input-group">
+          <label>রডের ব্যাস (mm)</label>
+          <select id="rodDiameter">
+            <option value="8">08 mm</option>
+            <option value="10">10 mm</option>
+            <option value="12">12 mm</option>
+            <option value="16">16 mm</option>
+            <option value="20">20 mm</option>
+            <option value="22">22 mm</option>
+            <option value="25">25 mm</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>দৈর্ঘ্য (ফুট)</label>
+          <input type="number" id="rodLength" placeholder="100">
+        </div>
+        <button onclick="calculateRod()" class="btn-calculate">
+          <i class="fas fa-weight"></i> গণনা করুন
+        </button>
+        <p id="rodResult" class="result"></p>
+      </section>
+
+      <!-- Brick Calculator -->
+      <section class="card">
+        <h2><i class="fas fa-cubes"></i> ইটের হিসাব</h2>
+        <div class="input-group">
+          <label>ওয়ালের ধরন</label>
+          <select id="wallType">
+            <option value="5">05" ওয়াল</option>
+            <option value="10">10" ওয়াল</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>এলাকা (sqft)</label>
+          <input type="number" id="wallArea" placeholder="500">
+        </div>
+        <button onclick="calculateBricks()" class="btn-calculate">
+          <i class="fas fa-braille"></i> গণনা করুন
+        </button>
+        <p id="brickResult" class="result"></p>
+      </section>
+
+      <!-- Concrete Calculator -->
+      <section class="card">
+        <h2><i class="fas fa-building"></i> ঢালাইয়ের হিসাব</h2>
+        <div class="input-group">
+          <label>ঢালাইয়ের পরিমাণ (cft)</label>
+          <input type="number" id="concreteVolume" placeholder="100">
+        </div>
+        <div class="input-group">
+          <label>অনুপাত</label>
+          <select id="concreteRatio">
+            <option value="1:2:4">1:2:4 (সাধারণ)</option>
+            <option value="1:3:6">1:3:6 (ফাউন্ডেশন)</option>
+            <option value="1:1.5:3">1:1.5:3 (হাই-স্ট্রেন্থ)</option>
+          </select>
+        </div>
+        <button onclick="calculateConcrete()" class="btn-calculate">
+          <i class="fas fa-concrete"></i> গণনা করুন
+        </button>
+        <p id="concreteResult" class="result"></p>
+      </section>
+
+      <!-- Mortar Calculator -->
+      <section class="card">
+        <h2><i class="fas fa-trowel"></i> খোয়ার হিসাব (ইটের জন্য)</h2>
+        <div class="input-group">
+          <label>ইটের সংখ্যা</label>
+          <input type="number" id="brickCount" placeholder="1000">
+        </div>
+        <button onclick="calculateMortar()" class="btn-calculate">
+          <i class="fas fa-calculator"></i> গণনা করুন
+        </button>
+        <p id="mortarResult" class="result"></p>
+      </section>
+      
+      <!-- Cost Calculator -->
+<section class="card cost-calculator">
+  <h2><i class="fas fa-money-bill-wave"></i> মূল্য হিসাব (মোট খরচ)</h2>
+  <p class="note"><i class="fas fa-info-circle"></i> নিচের মূল্যগুলো আপডেট করুন। হিসাব স্বয়ংক্রিয়ভাবে আগের ফলাফল থেকে নেয়।</p>
+
+  <div class="input-group">
+    <label>রডের দাম (প্রতি কেজি)</label>
+    <input type="number" id="pricePerRodKg" placeholder="80" value="85">
+  </div>
+  <div class="input-group">
+    <label>সিমেন্টের দাম (প্রতি ব্যাগ)</label>
+    <input type="number" id="pricePerCementBag" placeholder="600" value="720">
+  </div>
+  <div class="input-group">
+    <label>ইটের দাম (প্রতি টি)</label>
+    <input type="number" id="pricePerBrick" placeholder="12" value="14">
+  </div>
+
+  <button onclick="calculateCosts()" class="btn-calculate">
+    <i class="fas fa-calculator"></i> মোট খরচ বের করুন
+  </button>
+
+  <div id="costResult" class="result"></div>
+</section>
+    </main>
+
+    <footer class="footer">
+      <p><i class="fas fa-tools"></i> ঘর বানানোর সহজ হিসাব</p>
+    </footer>
+  </div>
+
+  <script src="src/main.js"></script>
+</body>
+</html>
